@@ -100,7 +100,7 @@ jobs:
     # would then carry - download a current Copperline release here and
     # put it ahead of the image's own on PATH, the same workaround
     # narrator.wyoming's copperline-smoke job uses.
-    container: ghcr.io/sidick/amiga-dev:1
+    container: ghcr.io/sidick/amiga-dev:2
     env:
       COPPERLINE_VERSION: "1.0.0"
     steps:
@@ -172,7 +172,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: changes
     if: needs.changes.outputs.net == 'true'
-    container: ghcr.io/sidick/amiga-dev:1
+    container: ghcr.io/sidick/amiga-dev:2
     steps:
       - uses: actions/checkout@v7
       - name: Install Mosquitto
@@ -187,7 +187,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: changes
     if: needs.changes.outputs.library == 'true'
-    container: ghcr.io/sidick/amiga-dev:1
+    container: ghcr.io/sidick/amiga-dev:2
     steps:
       - uses: actions/checkout@v7
       - name: Install Mosquitto
